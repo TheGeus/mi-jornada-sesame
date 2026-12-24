@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jornada · Sesame",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "Panel de jornada configurable para equipos. Cada perfil de Sesame mantiene sus datos locales.",
   "permissions": [
     "storage",

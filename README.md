@@ -9,7 +9,9 @@ Extensión de Chrome y Edge para consultar fichajes de Sesame. Los datos se guar
 3. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida.
 4. Abre Sesame, entra en **Mis fichajes** y pulsa **Actualizar** en el panel.
 
-Para actualizar manualmente, copia `manifest.json`, `assets/` y `src/` de la nueva versión sobre la carpeta instalada, conservando las rutas, y pulsa **Recargar** en la ficha de la extensión. No aplanes las carpetas. La comprobación de tienda solo funciona si se publica en Chrome Web Store o Edge Add-ons. `Actualizar-desde-Git.cmd` descarga `main` y copia el código a la carpeta instalada; necesita Git.
+Las instalaciones de Chrome Web Store y Edge Add-ons reciben actualizaciones del navegador. La publicación en tiendas está pendiente.
+
+Mientras uses una copia local, actualiza copiando `manifest.json`, `assets/` y `src/` de la nueva versión sobre la misma carpeta que Chrome o Edge tiene cargada. Conserva las carpetas y pulsa **Recargar** en `chrome://extensions` o `edge://extensions`. La primera actualización desde v4.3.0 requiere este paso manual: el actualizador antiguo solo entiende archivos en la raíz y no puede migrar a esta estructura. Después, elimina `Actualizar-desde-Git.cmd` si aún está en esa carpeta.
 
 ## Organización
 
@@ -21,6 +23,10 @@ Para actualizar manualmente, copia `manifest.json`, `assets/` y `src/` de la nue
 - `src/shared/`: cálculos compartidos de previsión y descanso.
 
 El manifiesto mantiene todas las rutas relativas a la carpeta raíz; Chrome y Edge admiten recursos en subcarpetas.
+
+## Pausas e intervalos
+
+La vista puede mostrar cada tramo de trabajo y el tiempo entre dos fichajes cerrados. Sesame no clasifica ese hueco como una pausa: la extensión lo presenta como una estimación y permite ocultarlo en Ajustes.
 
 ## Ajustes
 

@@ -4,6 +4,21 @@ const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto',
 const origin='https://panel.sesametime.com', base=origin+'/admin/users/checks/0';
 const minutes=s=>{const m=String(s||'').trim().match(/^(\d+):(\d{2})$/);return m&&+m[2]<60 ? +m[1]*60 + +m[2] : null;};
 function links(doc){return [...new Set([...doc.querySelectorAll('a[href]')].flatMap(a=>{try{const u=new URL(a.getAttribute('href'),base);return u.origin===origin&&/^\/admin\/users\/checks\/[^/]+\/\d{4}-(0[1-9]|1[0-2])\/?$/.test(u.pathname)&&!u.search&&!u.hash?[u.href]:[];}catch{return [];}}))];}
+function timeline(segments){
+ const toMinute=value=>{const parsed=minutes(value);return parsed===null?null:parsed;};
+ const items=[];let workMinutes=0,pauseMinutes=0,unknown=0;
+ for(let i=0;i<segments.length;i++){
+  const segment=segments[i],start=toMinute(segment.start),end=toMinute(segment.end);
+  if(i>0){
+   const previousEnd=toMinute(segments[i-1].end),gap=previousEnd!==null&&start!==null?start-previousEnd:null;
+   if(gap!==null&&gap>0&&gap<1440){items.push({type:'interval',start:segments[i-1].end,end:segment.start,minutes:gap});pauseMinutes+=gap;}
+  }
+  let duration=Number.isInteger(segment.minutes)?segment.minutes:end!==null&&start!==null&&end>=start?end-start:null;
+  if(duration!==null&&duration>=0)workMinutes+=duration;else unknown++;
+  items.push({type:'work',start:segment.start,end:segment.end,minutes:duration});
+ }
+ return {items,workMinutes,pauseMinutes,unknown};
+}
 function dayStatus({incident,open,holiday,registeredMinutes,total}){
  if(incident)return 'pending';
  if(open)return 'open';
@@ -46,5 +61,5 @@ function read(doc,url=base){
  const identity=ids.length===1?{id:ids[0],name:nameMatch?.[1]?.trim()||'Perfil Sesame'}:null;
  return {schemaVersion:3,source:'sesame-visible-personal-checks',period:prefix,observedAt:new Date().toISOString(),identity,official:official?{registeredMinutes:minutes(official[1]),targetMinutes:minutes(official[2])}:null,todayRegisteredMinutes:current?minutes(current[1]):null,links:adjacent,days:days.map(({day,month,year,...rest})=>({date:`${prefix}-${String(day).padStart(2,'0')}`,...rest}))};
 }
-root.SesameParser={read,minutes,links,dayStatus,base};
+root.SesameParser={read,minutes,links,dayStatus,timeline,base};
 })(globalThis);

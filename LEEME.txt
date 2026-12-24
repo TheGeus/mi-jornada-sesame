@@ -8,7 +8,11 @@ INSTALAR
 3. Pulsa «Cargar extensión sin empaquetar» y selecciona la carpeta.
 4. Abre Sesame, entra en Mis fichajes y pulsa «Actualizar» en el panel.
 
-Para actualizar manualmente, copia manifest.json, assets/ y src/ de la nueva versión sobre la carpeta instalada, manteniendo las rutas. No aplanes las carpetas. Después pulsa «Recargar» en la ficha de la extensión. La opción de la aplicación «Buscar actualización de tienda» solo sirve para una instalación publicada en Chrome Web Store o Edge Add-ons. El archivo Actualizar-desde-Git.cmd descarga la rama main y copia sus archivos a la carpeta instalada; requiere Git y acceso al repositorio.
+Las instalaciones desde Chrome Web Store o Edge Add-ons reciben actualizaciones del navegador. La publicación en tiendas oficiales está pendiente.
+
+La vista puede enseñar los tramos de trabajo y los huecos entre fichajes. Sesame no marca esos huecos como pausas oficiales; se muestran como estimación y se pueden ocultar en Ajustes.
+
+Para actualizar una copia local, copia manifest.json, assets/ y src/ de la nueva versión sobre la misma carpeta cargada por Chrome o Edge, conservando las rutas, y pulsa Recargar en chrome://extensions o edge://extensions. La primera actualización desde v4.3.0 requiere este paso manual porque el actualizador antiguo solo entiende archivos en la raíz. Después, elimina Actualizar-desde-Git.cmd si sigue en esa carpeta.
 
 CONFIGURACIÓN
 Cada persona configura su propia fecha de incorporación, las horas de cada día y el descanso previsto. No hay fechas ni horarios personales predeterminados. La fecha se introduce manualmente porque no aparece en la vista de perfil de Sesame revisada. Completa esos datos antes de usar el saldo.

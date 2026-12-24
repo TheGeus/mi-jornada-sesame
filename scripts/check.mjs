@@ -20,6 +20,7 @@ async function sourceFiles(directory = '.') {
 }
 
 assert.equal(manifest.manifest_version, 3, 'La extensión debe usar Manifest V3');
+assert.ok(!existsSync('Actualizar-desde-Git.cmd'), 'No se distribuyen scripts de instalación que ejecuten cambios locales');
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/, 'La versión debe seguir SemVer');
 
 const declaredFiles = [
@@ -41,6 +42,7 @@ const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 for (const [, id] of widget.matchAll(/\$\('([^']+)'\)/g)) {
   assert.ok(ids.has(id), `widget.js referencia un control que no existe: ${id}`);
 }
+assert.ok(ids.has('timelineCard') && ids.has('showIntervals'), 'La vista de intervalos debe poder ocultarse desde Ajustes');
 for (const day of ['1', '2', '3', '4', '5', '6', '7']) {
   assert.ok(ids.has(`schedule-${day}`), `Falta el horario del día ${day}`);
 }
@@ -92,5 +94,11 @@ vm.runInNewContext(await readFile('src/content/parser.js', 'utf8'), parserContex
 assert.equal(parserContext.SesameParser.dayStatus({ incident: false, open: false, holiday: true, registeredMinutes: 0, total: true }), 'holiday', 'Un festivo con cero horas no debe generar déficit');
 assert.equal(parserContext.SesameParser.dayStatus({ incident: false, open: false, holiday: true, registeredMinutes: 180, total: true }), 'closed', 'Un festivo trabajado debe contar como jornada cerrada');
 assert.equal(parserContext.SesameParser.dayStatus({ incident: true, open: false, holiday: true, registeredMinutes: 0, total: true }), 'pending', 'Las incidencias tienen prioridad sobre festivos');
+const timeline=parserContext.SesameParser.timeline([{start:'09:00',end:'12:00',minutes:180},{start:'12:45',end:'17:00',minutes:255}]);
+assert.equal(timeline.pauseMinutes,45,'El intervalo entre tramos debe calcularse por separado');
+assert.equal(timeline.workMinutes,435,'El trabajo acumulado no debe incluir intervalos');
+assert.equal(timeline.items[1].type,'interval');
+assert.equal(parserContext.SesameParser.timeline([{start:'09:00',end:null,minutes:null}]).pauseMinutes,0,'Un fichaje abierto no debe inventar una pausa');
 
-console.log(`Validación correcta: ${manifest.version}, carpetas, recursos, controles, permisos, historial, previsión, descansos y festivos.`);
+assert.doesNotMatch(widget,/requestUpdateCheck|checkUpdate/, 'No se debe ofrecer un botón de actualización que no funciona en instalaciones locales');
+console.log(`Validación correcta: ${manifest.version}, carpetas, recursos, permisos, historial, previsión, pausas, festivos y flujo de actualización.`);
