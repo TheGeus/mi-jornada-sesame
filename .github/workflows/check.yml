@@ -25,6 +25,8 @@ jobs:
           node --check src/content/capture.js
           node --check src/shared/forecast.js
           node --check src/shared/planner.js
+          node --check src/shared/balance.js
+          node --check src/shared/i18n.js
           node --check src/offscreen/offscreen.js
       - name: Comprobar estructura y cálculos
         run: node scripts/check.mjs
