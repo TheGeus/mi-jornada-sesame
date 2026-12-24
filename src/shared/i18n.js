@@ -261,9 +261,10 @@
   };
   const format = (pattern, values) => (dictionaries[locale][pattern] || pattern).replace(/\{([a-zA-Z]+)\}/g, (token, key) => values[key] ?? token);
   const hasTranslation = text => {
-    if (Object.prototype.hasOwnProperty.call(dictionaries.es, text)) return true;
+    const complete = source => ['es', 'en', 'pt'].every(language => typeof dictionaries[language][source] === 'string');
+    if (complete(text)) return true;
     return Object.keys(dictionaries.es).some(source => {
-      if (!source.includes('{')) return false;
+      if (!source.includes('{') || !complete(source)) return false;
       const parts = source.split(/(\{[a-zA-Z]+\})/g);
       const names = parts.filter(part => /^\{[a-zA-Z]+\}$/.test(part));
       const pattern = '^' + parts.map(part => names.includes(part) ? '(.+?)' : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$';
