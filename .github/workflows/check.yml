@@ -17,13 +17,13 @@ jobs:
           node-version: 22
       - name: Validar JavaScript
         run: |
-          node --check widget.js
-          node --check break-timer.js
-          node --check worker.js
-          node --check parser.js
-          node --check history.js
-          node --check capture.js
-          node --check forecast.js
-          node --check offscreen.js
+          node --check src/popup/widget.js
+          node --check src/shared/break-timer.js
+          node --check src/background/worker.js
+          node --check src/content/parser.js
+          node --check src/content/history.js
+          node --check src/content/capture.js
+          node --check src/shared/forecast.js
+          node --check src/offscreen/offscreen.js
       - name: Comprobar estructura y cálculos
         run: node scripts/check.mjs

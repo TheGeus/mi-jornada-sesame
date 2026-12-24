@@ -4,8 +4,9 @@ import { existsSync } from 'node:fs';
 import vm from 'node:vm';
 
 const manifest = JSON.parse(await readFile('manifest.json', 'utf8'));
-const html = await readFile('widget.html', 'utf8');
-const widget = await readFile('widget.js', 'utf8');
+const popupPath = manifest.action.default_popup;
+const html = await readFile(popupPath, 'utf8');
+const widget = await readFile('src/popup/widget.js', 'utf8');
 
 async function sourceFiles(directory = '.') {
   const found = [];
@@ -28,8 +29,12 @@ const declaredFiles = [
   ...manifest.content_scripts.flatMap(script => script.js)
 ];
 for (const file of declaredFiles) assert.ok(existsSync(file), `Falta el archivo declarado en manifest.json: ${file}`);
-for (const [, file] of html.matchAll(/<script\s+src="([^"]+)"/g)) {
-  assert.ok(existsSync(file), `Falta un script cargado por widget.html: ${file}`);
+for (const [, file] of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
+  assert.ok(existsSync(`src/popup/${file}`), `Falta un recurso cargado por la interfaz: ${file}`);
+}
+const offscreen = await readFile('src/offscreen/offscreen.html', 'utf8');
+for (const [, file] of offscreen.matchAll(/<script\s+src="([^"]+)"/g)) {
+  assert.ok(existsSync(`src/offscreen/${file}`), `Falta un recurso del lector HTML: ${file}`);
 }
 
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
@@ -50,7 +55,7 @@ for (const file of await sourceFiles()) {
 }
 
 const forecastContext = {};
-vm.runInNewContext(await readFile('forecast.js', 'utf8'), forecastContext);
+vm.runInNewContext(await readFile('src/shared/forecast.js', 'utf8'), forecastContext);
 assert.deepEqual(
   JSON.parse(JSON.stringify(forecastContext.MJForecast.forecast({ observed: 480, worked: 240, goal: 480, pause: 60 }))),
   { remaining: 240, noPause: 720, planned: 780, adjusted: null },
@@ -58,7 +63,7 @@ assert.deepEqual(
 );
 
 const historyContext = {};
-vm.runInNewContext(await readFile('history.js', 'utf8'), historyContext);
+vm.runInNewContext(await readFile('src/content/history.js', 'utf8'), historyContext);
 const recentHistory = historyContext.MJHistory.monthsBefore('2025-01-15', '2026-03');
 assert.equal(recentHistory.valid, true);
 assert.equal(recentHistory.months.length, 14);
@@ -73,7 +78,7 @@ assert.equal(historyContext.MJHistory.monthsBefore('2027-01-01', '2026-12').vali
 assert.equal(historyContext.MJHistory.monthsBefore('2026-02-31', '2026-12').valid, false);
 
 const breakContext = {};
-vm.runInNewContext(await readFile('break-timer.js', 'utf8'), breakContext);
+vm.runInNewContext(await readFile('src/shared/break-timer.js', 'utf8'), breakContext);
 const session = { startedAt: 1000, durationSeconds: 75 };
 assert.deepEqual(
   JSON.parse(JSON.stringify(breakContext.MJBreakTimer.remaining(session, 61000))),
@@ -82,4 +87,10 @@ assert.deepEqual(
 assert.equal(breakContext.MJBreakTimer.remaining(session, 76000).complete, true);
 assert.equal(breakContext.MJBreakTimer.remaining(null, 76000), null);
 
-console.log(`Validación correcta: ${manifest.version}, archivos, controles, permisos, historial, previsión y descanso.`);
+const parserContext = {};
+vm.runInNewContext(await readFile('src/content/parser.js', 'utf8'), parserContext);
+assert.equal(parserContext.SesameParser.dayStatus({ incident: false, open: false, holiday: true, registeredMinutes: 0, total: true }), 'holiday', 'Un festivo con cero horas no debe generar déficit');
+assert.equal(parserContext.SesameParser.dayStatus({ incident: false, open: false, holiday: true, registeredMinutes: 180, total: true }), 'closed', 'Un festivo trabajado debe contar como jornada cerrada');
+assert.equal(parserContext.SesameParser.dayStatus({ incident: true, open: false, holiday: true, registeredMinutes: 0, total: true }), 'pending', 'Las incidencias tienen prioridad sobre festivos');
+
+console.log(`Validación correcta: ${manifest.version}, carpetas, recursos, controles, permisos, historial, previsión, descansos y festivos.`);

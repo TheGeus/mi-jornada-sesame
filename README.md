@@ -11,6 +11,17 @@ Extensión de Chrome y Edge para consultar fichajes de Sesame. Los datos se guar
 
 Para actualizar una instalación manual, reemplaza los archivos en su carpeta actual y pulsa **Recargar** en la ficha de la extensión. La comprobación de tienda solo funciona si se publica en Chrome Web Store o Edge Add-ons. `Actualizar-desde-Git.cmd` descarga `main` y copia el código a la carpeta instalada; necesita Git y acceso al repositorio.
 
+## Organización
+
+- `assets/icons/`: iconos de la extensión.
+- `src/background/`: sincronización y almacenamiento local.
+- `src/content/`: lectura y validación de las páginas personales de Sesame.
+- `src/offscreen/`: lectura HTML sin ejecutar scripts del sitio.
+- `src/popup/`: interfaz del panel y ajustes.
+- `src/shared/`: cálculos compartidos de previsión y descanso.
+
+El manifiesto mantiene todas las rutas relativas a la carpeta raíz; Chrome y Edge admiten recursos en subcarpetas.
+
 ## Ajustes
 
 Cada persona configura su fecha de incorporación, las horas de cada día y el descanso previsto. No se asignan fechas ni horarios personales por defecto. La fecha de incorporación se introduce manualmente: no aparece en la vista de perfil de Sesame que usa la extensión.
@@ -32,4 +43,4 @@ El código no contiene datos de fichajes. La importación v4.3 mueve el historia
 
 ## Desarrollo
 
-La extensión usa Manifest V3 y JavaScript sin dependencias externas. Antes de publicar cambios, ejecuta `node --check` sobre los scripts y `node scripts/check.mjs`. GitHub Actions ejecuta estas comprobaciones en cada push y pull request. No incluyas datos exportados de Sesame, capturas de fichajes, credenciales ni archivos del perfil local en commits o incidencias.
+La extensión usa Manifest V3 y JavaScript sin dependencias externas. Antes de publicar cambios, ejecuta `node --check` sobre los scripts de `src/` y `node scripts/check.mjs`. GitHub Actions ejecuta estas comprobaciones en cada push y pull request. No incluyas datos exportados de Sesame, capturas de fichajes, credenciales ni archivos del perfil local en commits o incidencias.

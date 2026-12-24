@@ -4,6 +4,13 @@ const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto',
 const origin='https://panel.sesametime.com', base=origin+'/admin/users/checks/0';
 const minutes=s=>{const m=String(s||'').trim().match(/^(\d+):(\d{2})$/);return m&&+m[2]<60 ? +m[1]*60 + +m[2] : null;};
 function links(doc){return [...new Set([...doc.querySelectorAll('a[href]')].flatMap(a=>{try{const u=new URL(a.getAttribute('href'),base);return u.origin===origin&&/^\/admin\/users\/checks\/[^/]+\/\d{4}-(0[1-9]|1[0-2])\/?$/.test(u.pathname)&&!u.search&&!u.hash?[u.href]:[];}catch{return [];}}))];}
+function dayStatus({incident,open,holiday,registeredMinutes,total}){
+ if(incident)return 'pending';
+ if(open)return 'open';
+ if(holiday&&(registeredMinutes===null||registeredMinutes===0))return 'holiday';
+ if(total)return 'closed';
+ return 'empty';
+}
 function read(doc,url=base){
  const list=doc.querySelector('.ssm-checks-list-days');if(!list)return null;
  const text=(doc.body?.textContent||doc.textContent||'').replace(/\s+/g,' ');
@@ -19,7 +26,9 @@ function read(doc,url=base){
   const pending=Array.from(detail?.querySelectorAll('td.details')||[]).filter(td=>/solicitud pendiente/i.test(td.textContent)).length;
   const segments=Array.from(bar.querySelectorAll('li.working[_title]')).flatMap(el=>{const m=el.getAttribute('_title').match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})?\s*(?:\((\d+:\d{2})h\))?/);return m?[{start:m[1],end:m[2]||null,minutes:minutes(m[3])}]:[];});
   const open=segments.some(s=>s.end===null),holiday=bar.classList.contains('holiday'),incident=/incidencia/i.test(summary)||pending>0;
-  days.push({day:+label[1],month:months.indexOf(label[2].toLowerCase())+1,year:dateText?+dateText[3]:null,status:incident?'pending':open?'open':total?'closed':holiday?'holiday':'empty',open,pendingRequests:pending,registeredMinutes:total?minutes(total[1]):null,segments,holiday:holiday?(bar.getAttribute('_title')||'Festivo'):null});
+  const registeredMinutes=total?minutes(total[1]):null;
+  const status=dayStatus({incident,open,holiday,registeredMinutes,total:!!total});
+  days.push({day:+label[1],month:months.indexOf(label[2].toLowerCase())+1,year:dateText?+dateText[3]:null,status,open,pendingRequests:pending,registeredMinutes,segments,holiday:holiday?(bar.getAttribute('_title')||'Festivo'):null});
  }
  const monthSet=new Set(days.map(d=>d.month)),years=new Set(days.filter(d=>d.year).map(d=>d.year));if(!days.length||monthSet.size!==1||monthSet.has(0)||years.size>1)return null;
  const month=[...monthSet][0],mm=String(month).padStart(2,'0');
@@ -37,5 +46,5 @@ function read(doc,url=base){
  const identity=ids.length===1?{id:ids[0],name:nameMatch?.[1]?.trim()||'Perfil Sesame'}:null;
  return {schemaVersion:3,source:'sesame-visible-personal-checks',period:prefix,observedAt:new Date().toISOString(),identity,official:official?{registeredMinutes:minutes(official[1]),targetMinutes:minutes(official[2])}:null,todayRegisteredMinutes:current?minutes(current[1]):null,links:adjacent,days:days.map(({day,month,year,...rest})=>({date:`${prefix}-${String(day).padStart(2,'0')}`,...rest}))};
 }
-root.SesameParser={read,minutes,links,base};
+root.SesameParser={read,minutes,links,dayStatus,base};
 })(globalThis);

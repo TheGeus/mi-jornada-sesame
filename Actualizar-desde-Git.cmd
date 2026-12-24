@@ -10,18 +10,12 @@ if not exist "%SOURCE%\.git" (
   git -C "%SOURCE%" pull --ff-only origin main || goto :fail
 )
 if not exist "%SOURCE%\manifest.json" goto :fail
-if not exist "%SOURCE%\widget.js" goto :fail
-if not exist "%SOURCE%\forecast.js" goto :fail
-for %%F in (manifest.json widget.html widget.css widget.js break-timer.js forecast.js parser.js history.js worker.js capture.js offscreen.html offscreen.js icon16.png icon32.png icon48.png icon128.png LEEME.txt) do (
-  if not exist "%SOURCE%\%%F" goto :fail
-)
-for %%F in (widget.html widget.css widget.js break-timer.js forecast.js parser.js history.js worker.js capture.js offscreen.html offscreen.js icon16.png icon32.png icon48.png icon128.png LEEME.txt manifest.json) do (
-  copy /Y "%SOURCE%\%%F" "%~dp0%%F" >nul || goto :fail
-)
+robocopy "%SOURCE%" "%~dp0" /E /XD .git .github scripts /XF .gitattributes .gitignore README.md LEEME.txt Actualizar-desde-Git.cmd >nul
+if errorlevel 8 goto :fail
 echo Codigo actualizado. En Mi Jornada, Ajustes, pulsa Recargar aplicacion.
 pause
 exit /b 0
 :fail
-echo No se pudo actualizar. Comprueba el repositorio privado y el acceso de Git. No borres la extension.
+echo No se pudo actualizar. Comprueba Git y el acceso al repositorio. No borres la extension.
 pause
 exit /b 1

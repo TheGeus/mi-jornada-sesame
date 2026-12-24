@@ -1,6 +1,6 @@
 'use strict';
 
-importScripts('history.js');
+importScripts('../content/history.js');
 
 const base = 'https://panel.sesametime.com/admin/users/checks/0';
 const origin = new URL(base).origin;
@@ -14,7 +14,7 @@ async function ensureOffscreenDocument() {
   if (await chrome.offscreen.hasDocument()) return;
   if (!offscreenCreation) {
     offscreenCreation = chrome.offscreen.createDocument({
-      url: 'offscreen.html',
+      url: 'src/offscreen/offscreen.html',
       reasons: ['DOM_PARSER'],
       justification: 'Interpretar la página HTML de Sesame sin ejecutar sus scripts.'
     }).finally(() => {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jornada · Sesame",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "Panel de jornada configurable para equipos. Cada perfil de Sesame mantiene sus datos locales.",
   "permissions": [
     "storage",
@@ -9,13 +9,13 @@
     "offscreen"
   ],
   "action": {
-    "default_popup": "widget.html",
+    "default_popup": "src/popup/widget.html",
     "default_title": "Jornada · Sesame",
     "default_icon": {
-      "16": "icon16.png",
-      "32": "icon32.png",
-      "48": "icon48.png",
-      "128": "icon128.png"
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
     }
   },
   "content_scripts": [
@@ -24,9 +24,9 @@
         "https://panel.sesametime.com/admin/users/checks*"
       ],
       "js": [
-        "parser.js",
-        "history.js",
-        "capture.js"
+        "src/content/parser.js",
+        "src/content/history.js",
+        "src/content/capture.js"
       ],
       "run_at": "document_idle"
     }
@@ -36,12 +36,12 @@
     "https://panel.sesametime.com/*"
   ],
   "background": {
-    "service_worker": "worker.js"
+    "service_worker": "src/background/worker.js"
   },
   "icons": {
-    "16": "icon16.png",
-    "32": "icon32.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
   }
 }
