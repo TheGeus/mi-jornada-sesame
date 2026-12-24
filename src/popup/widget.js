@@ -18,7 +18,7 @@ function localDate(iso){return new Intl.DateTimeFormat('es-ES',{dateStyle:'mediu
 function freshDate(iso){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));}catch{return '';}}
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function scope(){return profileId?`profile:${profileId}:`:'';}
-function eligiblePeriods(){const first=settingsValue.start?settingsValue.start.slice(0,7):'';return Object.keys(records).filter(key=>!first||key>=first).sort().reverse();}
+function eligiblePeriods(){const current=dateNow().slice(0,7),first=settingsValue.start?settingsValue.start.slice(0,7):current;return Object.keys(records).filter(key=>key>=first&&key<=current).sort().reverse();}
 function currentPause(){const session=data[`${profilePrefix}pauseSessions`]?.[dateNow()];if(!profileId)return null;const remaining=MJBreakTimer.remaining(session);return remaining?{...session,...remaining}:null;}
 function countdown(seconds){const minutes=Math.floor(seconds/60),rest=seconds%60;return `${String(minutes).padStart(2,'0')}:${String(rest).padStart(2,'0')}`;}
 function setTheme(theme){document.documentElement.dataset.theme=['light','dark'].includes(theme)?theme:'system';}
