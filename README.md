@@ -17,7 +17,7 @@ Mientras uses una copia local, actualiza copiando `manifest.json`, `assets/` y `
 
 ## Historial de versiones
 
-Cada versión publicada usa una etiqueta `vX.Y.Z` (por ejemplo, `v5.3.1`). GitHub Actions comprueba que la etiqueta coincida con `manifest.json` y publica `Jornada-Sesame-vX.Y.Z.zip` y `SHA256SUMS` en **Releases**.
+Cada versión publicada usa una etiqueta `vX.Y.Z` (por ejemplo, `v5.3.2`). GitHub Actions comprueba que la etiqueta coincida con `manifest.json` y publica `Jornada-Sesame-vX.Y.Z.zip` y `SHA256SUMS` en **Releases**.
 
 ## Organización
 
