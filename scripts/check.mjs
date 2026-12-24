@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import vm from 'node:vm';
+
+const manifest = JSON.parse(await readFile('manifest.json', 'utf8'));
+const html = await readFile('widget.html', 'utf8');
+const widget = await readFile('widget.js', 'utf8');
+
+async function sourceFiles(directory = '.') {
+  const found = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const path = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) found.push(...await sourceFiles(path));
+    else if (!entry.name.endsWith('.png')) found.push(path);
+  }
+  return found;
+}
+
+assert.equal(manifest.manifest_version, 3, 'La extensión debe usar Manifest V3');
+assert.match(manifest.version, /^\d+\.\d+\.\d+$/, 'La versión debe seguir SemVer');
+
+const declaredFiles = [
+  manifest.action.default_popup,
+  manifest.background.service_worker,
+  ...Object.values(manifest.icons),
+  ...manifest.content_scripts.flatMap(script => script.js)
+];
+for (const file of declaredFiles) assert.ok(existsSync(file), `Falta el archivo declarado en manifest.json: ${file}`);
+for (const [, file] of html.matchAll(/<script\s+src="([^"]+)"/g)) {
+  assert.ok(existsSync(file), `Falta un script cargado por widget.html: ${file}`);
+}
+
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+for (const [, id] of widget.matchAll(/\$\('([^']+)'\)/g)) {
+  assert.ok(ids.has(id), `widget.js referencia un control que no existe: ${id}`);
+}
+for (const day of ['1', '2', '3', '4', '5', '6', '7']) {
+  assert.ok(ids.has(`schedule-${day}`), `Falta el horario del día ${day}`);
+}
+
+const permissions = manifest.host_permissions || [];
+assert.deepEqual(permissions, ['https://panel.sesametime.com/*'], 'Limita el acceso de red al dominio de Sesame');
+assert.doesNotMatch(html, /id="start"[^>]*\bvalue=/i, 'La fecha de incorporación no debe venir preconfigurada');
+assert.doesNotMatch(html, /id="schedule-[1-7]"[^>]*\bvalue=/i, 'El horario no debe venir preconfigurado');
+for (const file of await sourceFiles()) {
+  const contents = await readFile(file, 'utf8');
+  assert.doesNotMatch(contents, /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i, `No añadas direcciones personales al repositorio: ${file}`);
+}
+
+const forecastContext = {};
+vm.runInNewContext(await readFile('forecast.js', 'utf8'), forecastContext);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(forecastContext.MJForecast.forecast({ observed: 480, worked: 240, goal: 480, pause: 60 }))),
+  { remaining: 240, noPause: 720, planned: 780, adjusted: null },
+  'La previsión debe sumar el descanso restante y mostrar la salida sin descanso por separado'
+);
+
+const historyContext = {};
+vm.runInNewContext(await readFile('history.js', 'utf8'), historyContext);
+const recentHistory = historyContext.MJHistory.monthsBefore('2025-01-15', '2026-03');
+assert.equal(recentHistory.valid, true);
+assert.equal(recentHistory.months.length, 14);
+assert.equal(recentHistory.months[0], '2025-01');
+assert.equal(recentHistory.months.at(-1), '2026-02');
+const cappedHistory = historyContext.MJHistory.monthsBefore('2010-01-01', '2026-12');
+assert.equal(cappedHistory.limited, true);
+assert.equal(cappedHistory.months.length, 120);
+assert.equal(cappedHistory.months[0], '2016-12');
+assert.equal(cappedHistory.months.at(-1), '2026-11');
+assert.equal(historyContext.MJHistory.monthsBefore('2027-01-01', '2026-12').valid, false);
+assert.equal(historyContext.MJHistory.monthsBefore('2026-02-31', '2026-12').valid, false);
+
+const breakContext = {};
+vm.runInNewContext(await readFile('break-timer.js', 'utf8'), breakContext);
+const session = { startedAt: 1000, durationSeconds: 75 };
+assert.deepEqual(
+  JSON.parse(JSON.stringify(breakContext.MJBreakTimer.remaining(session, 61000))),
+  { remainingSeconds: 15, remainingMinutes: 1, complete: false }
+);
+assert.equal(breakContext.MJBreakTimer.remaining(session, 76000).complete, true);
+assert.equal(breakContext.MJBreakTimer.remaining(null, 76000), null);
+
+console.log(`Validación correcta: ${manifest.version}, archivos, controles, permisos, historial, previsión y descanso.`);

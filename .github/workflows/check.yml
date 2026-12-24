@@ -1,0 +1,29 @@
+name: Comprobaciones
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar JavaScript
+        run: |
+          node --check widget.js
+          node --check break-timer.js
+          node --check worker.js
+          node --check parser.js
+          node --check history.js
+          node --check capture.js
+          node --check forecast.js
+          node --check offscreen.js
+      - name: Comprobar estructura y cálculos
+        run: node scripts/check.mjs

@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Jornada · Sesame",
+  "version": "5.1.0",
+  "description": "Panel de jornada configurable para equipos. Cada perfil de Sesame mantiene sus datos locales.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "offscreen"
+  ],
+  "action": {
+    "default_popup": "widget.html",
+    "default_title": "Jornada · Sesame",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://panel.sesametime.com/admin/users/checks*"
+      ],
+      "js": [
+        "parser.js",
+        "history.js",
+        "capture.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "host_permissions": [
+    "https://panel.sesametime.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
