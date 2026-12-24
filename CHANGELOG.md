@@ -1,5 +1,9 @@
 # Cambios
 
+## 5.3.1
+
+- El historial ya no selecciona meses anteriores a la fecha de incorporación configurada y abre por defecto el mes actual cuando está disponible.
+
 ## 5.3.0
 
 - Añade una aceptación de privacidad antes de leer o guardar fichajes.
