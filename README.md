@@ -9,7 +9,7 @@ Extensión de Chrome y Edge para consultar fichajes de Sesame. Los datos se guar
 3. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida.
 4. Abre Sesame, entra en **Mis fichajes** y pulsa **Actualizar** en el panel.
 
-Para actualizar una instalación manual, reemplaza los archivos en su carpeta actual y pulsa **Recargar** en la ficha de la extensión. La comprobación de tienda solo funciona si se publica en Chrome Web Store o Edge Add-ons. `Actualizar-desde-Git.cmd` descarga `main` y copia el código a la carpeta instalada; necesita Git y acceso al repositorio.
+Para actualizar manualmente, copia `manifest.json`, `assets/` y `src/` de la nueva versión sobre la carpeta instalada, conservando las rutas, y pulsa **Recargar** en la ficha de la extensión. No aplanes las carpetas. La comprobación de tienda solo funciona si se publica en Chrome Web Store o Edge Add-ons. `Actualizar-desde-Git.cmd` descarga `main` y copia el código a la carpeta instalada; necesita Git.
 
 ## Organización
 
