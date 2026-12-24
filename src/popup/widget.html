@@ -16,47 +16,46 @@
     </div>
     <div class="tools">
       <button id="refresh" class="icon" title="Actualizar fichajes" aria-label="Actualizar fichajes"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
-      <button id="window" class="icon" title="Abrir ventana independiente" aria-label="Abrir ventana independiente"><svg viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-8 8M9 5H5v14h14v-4"/></svg></button>
       <button id="openSettings" class="icon" title="Ajustes" aria-label="Abrir ajustes"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.6 2.6l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.6-2.6l.1-.1a1.8 1.8 0 0 0-.9-3H3.5a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.6-2.6l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.6 2.6l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></button>
     </div>
   </header>
   <div class="connection"><span id="dot" class="dot"></span><span id="status" role="status">Cargando…</span><a href="https://panel.sesametime.com/admin/users/checks/0" target="_blank" rel="noopener noreferrer">Abrir Sesame ↗</a></div>
-  <nav aria-label="Secciones">
-    <button data-tab="today" aria-selected="true">Hoy</button>
-    <button data-tab="history" aria-selected="false">Historial</button>
-    <button data-tab="vacations" aria-selected="false">Vacaciones</button>
+  <nav role="tablist" aria-label="Secciones">
+    <button id="tab-today" role="tab" data-tab="today" aria-controls="today" aria-selected="true" tabindex="0">Hoy</button>
+    <button id="tab-history" role="tab" data-tab="history" aria-controls="history" aria-selected="false" tabindex="-1">Historial</button>
+    <button id="tab-vacations" role="tab" data-tab="vacations" aria-controls="vacations" aria-selected="false" tabindex="-1">Vacaciones</button>
   </nav>
 
-  <section id="today" class="view">
+  <section id="today" class="view" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
     <div class="hero">
       <div class="hero-top"><span>Jornada de hoy</span><span id="state" class="state">Sin datos</span></div>
-      <div class="progress-line"><div><strong id="worked">—</strong><small id="target">Objetivo —</small></div><div class="ring" id="ring"><span id="percent">—</span></div></div>
+      <div class="progress-line"><div class="progress-copy"><strong id="worked">Sin dato</strong><small id="target">Configura tu horario para calcular el objetivo</small><button id="setupSchedule" class="hero-link" type="button">Configurar jornada</button></div><div class="ring" id="ring"><span id="percent">Config.</span></div></div>
       <div class="track" role="progressbar" aria-label="Progreso de jornada" aria-valuemin="0" aria-valuemax="100" id="progress"><div id="bar"></div></div>
       <div class="hero-bottom"><span>Te queda <b id="remaining">—</b></span><span id="entry">Entrada —</span></div>
     </div>
     <div class="summary-grid">
-      <article class="exit-card"><span class="metric-label">Salida prevista</span><strong id="exit">—</strong><small id="exitNote">Sin datos</small><div class="exit-alternative" id="noPauseOption" hidden><span>Sin más pausas</span><b id="noPauseExit">—</b></div><div class="compensation" id="compensation" hidden><span id="compensationLabel">Si compensas saldo</span><b id="adjustedExit">—</b></div></article>
-      <article class="balance-card"><span class="metric-label">Saldo acumulado</span><strong id="balance">—</strong><small id="balanceNote">Días cerrados</small></article>
+      <article class="exit-card"><span class="metric-label">Salida prevista</span><strong id="exit">Sin previsión</strong><small id="exitNote">Configura tu horario para calcularla</small><div class="exit-alternative" id="noPauseOption" hidden><span>Sin más pausas</span><b id="noPauseExit">Sin previsión</b></div><div class="compensation" id="compensation" hidden><span id="compensationLabel">Si compensas saldo</span><b id="adjustedExit">Sin previsión</b></div></article>
+      <article class="balance-card"><span class="metric-label">Saldo acumulado</span><strong id="balance">Configurar jornada</strong><small id="balanceNote">Añade incorporación y horario en Ajustes</small></article>
     </div>
     <section id="timelineCard" class="timeline-card" aria-labelledby="timelineTitle" hidden><div class="section-title"><h2 id="timelineTitle">Fichajes y pausas</h2><span id="intervalSummary"></span></div><div id="timelineBar" class="timeline-bar" role="img" aria-label="Tramos de trabajo e intervalos sin fichaje"></div><div id="timelineItems" class="timeline-items"></div><p class="subtle">Los intervalos se estiman entre dos fichajes; Sesame no los identifica como pausas oficiales.</p></section>
-    <div class="pause-plan"><label for="pauseToday">Descanso previsto <small id="pauseHint">Minutos que aún quieres descansar hoy. El contador no pausa Sesame.</small><span id="pauseCountdown" class="pause-countdown" role="status" hidden></span></label><div class="minute-input"><input id="pauseToday" type="number" min="0" max="1439" step="1" value="0" aria-label="Minutos de descanso que quedan por hacer"><span>min</span></div><button id="pauseStart" class="secondary">Iniciar</button><button id="pauseDone" class="secondary" title="Marcar que hoy no harás más descanso">Sin pausa</button></div>
+    <div class="pause-plan"><label for="pauseToday">Contador de descanso <small id="pauseHint">Es orientativo: no ficha ni pausa Sesame. Registra entrada y salida en Sesame o en tu lector.</small><span id="pauseCountdown" class="pause-countdown" role="status" hidden></span></label><div class="minute-input"><input id="pauseToday" type="number" min="0" max="1439" step="1" value="0" aria-label="Minutos de descanso que quedan por hacer"><span>min</span></div><button id="pauseStart" class="secondary">Iniciar contador</button><button id="pauseDone" class="secondary" title="Marcar que hoy no harás más descanso">No haré pausa</button></div>
     <div id="notice" class="notice" hidden></div>
     <div class="section-title"><h2>Esta semana</h2><span id="weekBalance">—</span></div><div id="week" class="week"></div>
     <details class="coverage-details"><summary>Detalle del saldo</summary><p class="subtle" id="coverage"></p><p class="subtle">La compensación es una simulación independiente, sujeta a las normas de la empresa.</p></details>
   </section>
 
-  <section id="history" class="view" hidden>
+  <section id="history" class="view" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
     <div class="section-title"><h2>Historial</h2><select id="period" aria-label="Mes"></select></div>
-    <div class="metrics"><article><span>Saldo del mes</span><strong id="monthBalance">—</strong><small id="monthNote">Días cerrados</small></article><article><span>Objetivo oficial</span><strong id="officialTarget">—</strong><small id="officialDone">Registrado —</small></article></div>
-    <div class="year-summary"><div class="year-net"><small>Saldo neto del año</small><strong id="yearBalance">—</strong></div><div class="year-split"><div><small>A favor</small><strong id="yearPositive">—</strong></div><div><small>Por recuperar</small><strong id="yearNegative">—</strong></div></div><span id="yearDetail">—</span></div>
+    <div class="metrics"><article><span>Saldo del mes</span><strong id="monthBalance">Configurar horario</strong><small id="monthNote">Añade incorporación y horario en Ajustes</small></article><article><span>Objetivo oficial</span><strong id="officialTarget">No disponible</strong><small id="officialDone">Registrado: sin dato</small></article></div>
+    <div class="year-summary"><div class="year-net"><small>Saldo neto del año</small><strong id="yearBalance">Sin cierres</strong></div><div class="year-split"><div><small>A favor</small><strong id="yearPositive">Sin cierres</strong></div><div><small>Por recuperar</small><strong id="yearNegative">Sin cierres</strong></div></div><span id="yearDetail">Sin registros disponibles</span></div>
     <p class="subtle" id="historyCoverage"></p><div id="rows" class="rows"></div>
     <details class="plan-card"><summary>Simular salida anticipada y recuperación</summary><p class="subtle">Indica cuánto antes quieres salir en tus días laborables y hasta cuándo repartir la recuperación. El cálculo es orientativo.</p><div class="plan-fields"><label>Desde<input id="earlyStart" type="date"></label><label>Hasta<input id="earlyEnd" type="date"></label><label>Minutos antes por día<input id="earlyMinutes" type="number" min="1" max="600" step="1" inputmode="numeric"></label><label>Recuperar antes de<input id="recoverBy" type="date"></label></div><button id="simulatePlan" class="secondary wide">Calcular reparto</button><p id="planResult" class="plan-result" role="status" aria-live="polite"></p><p class="subtle">Usa tu horario configurado y festivos guardados. No considera permisos futuros ni sustituye la aprobación de tu empresa.</p></details>
     <button class="secondary wide" id="historySync">Completar historial desde incorporación</button><p class="subtle">Indica la fecha de incorporación en Ajustes. Se consultarán los meses anteriores de Sesame hasta el mes actual.</p><button class="secondary wide" id="export">Exportar mes (JSON)</button>
   </section>
 
-  <section id="vacations" class="view" hidden>
+  <section id="vacations" class="view" role="tabpanel" aria-labelledby="tab-vacations" tabindex="0" hidden>
     <div class="vacation-hero"><div class="vacation-icon" aria-hidden="true">☀</div><div><h2>Vacaciones y permisos</h2><p>Consulta tu saldo o tramita una solicitud en Sesame.</p></div></div>
-    <article class="vacation-card"><span class="eyebrow">Gestión oficial</span><h3>Tu calendario y saldo</h3><p>El saldo depende del calendario, la política y los permisos configurados por tu empresa. Sesame calcula los días y envía la solicitud a la persona que debe aprobarla.</p><a id="vacationLink" class="primary wide-link" href="https://panel.sesametime.com/admin/vacations/view" target="_blank" rel="noopener noreferrer">Abrir vacaciones en Sesame <span aria-hidden="true">↗</span></a></article>
+    <article class="vacation-card"><span class="eyebrow">Gestión oficial</span><h3>Calendario y solicitud</h3><p>El calendario y el saldo oficiales se consultan en Sesame. Allí puedes elegir las fechas, añadir un comentario y enviar la solicitud para aprobación.</p><a id="vacationLink" class="primary wide-link" href="https://panel.sesametime.com/admin/vacations/view" target="_blank" rel="noopener noreferrer">Abrir calendario y solicitar vacaciones <span aria-hidden="true">↗</span></a></article>
     <article class="vacation-card secondary-card"><span class="eyebrow">Privacidad y seguridad</span><p>La extensión no presenta un saldo estimado como si fuera oficial ni envía solicitudes por tu cuenta. El envío se completa en Sesame con tu sesión habitual.</p></article>
     <p id="vacationProfileNote" class="subtle"></p>
   </section>
@@ -69,7 +68,8 @@
   <dialog id="settingsModal" aria-labelledby="settingsTitle">
     <div class="modal-head"><div><span class="eyebrow">PERSONALIZACIÓN</span><h2 id="settingsTitle">Ajustes</h2></div><button id="closeSettings" class="icon" aria-label="Cerrar ajustes" title="Cerrar">×</button></div>
     <div class="modal-body">
-      <section class="settings-group"><h3>Tu perfil</h3><p class="subtle">Cada cuenta de Sesame tiene datos y preferencias separados en este navegador.</p><div class="fields"><label>Nombre del panel<input id="panelName" type="text" maxlength="32" placeholder="Mi jornada"></label><label>Cuenta Sesame<input id="accountName" type="text" readonly value="Conecta Sesame para identificar el perfil"></label><label>Tema<select id="theme"><option value="system">Como el sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div></section>
+      <p class="settings-intro">Los cambios se guardan automáticamente para esta cuenta en este navegador.</p>
+      <section class="settings-group"><h3>Tu perfil</h3><p class="subtle">Cada cuenta de Sesame tiene datos y preferencias separados en este navegador.</p><div class="fields"><label>Nombre del panel<input id="panelName" type="text" maxlength="32" placeholder="Mi jornada"></label><label>Cuenta Sesame<input id="accountName" type="text" readonly value="Conecta Sesame para identificar el perfil"></label><label>Tema<select id="theme"><option value="system">Como el sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label><label>Idioma<select id="language"><option value="auto">Automático</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select></label></div></section>
       <section class="settings-group"><h3>Jornada y descanso</h3><p class="subtle">Configura los datos de tu contrato. El saldo no se calcula hasta indicar la incorporación y las horas de cada día.</p><div class="fields"><label>Fecha de incorporación<input id="start" type="date"></label><label>Descanso previsto cada día<input id="plannedPause" type="time" value="00:00"></label></div><div class="schedule-fields"><label>Lunes<input id="schedule-1" type="time"></label><label>Martes<input id="schedule-2" type="time"></label><label>Miércoles<input id="schedule-3" type="time"></label><label>Jueves<input id="schedule-4" type="time"></label><label>Viernes<input id="schedule-5" type="time"></label><label>Sábado<input id="schedule-6" type="time"></label><label>Domingo<input id="schedule-7" type="time"></label></div><p class="subtle">Deja en blanco los días que no trabajas. La pausa se guarda por cuenta y puedes ajustarla para hoy.</p></section>
       <section class="settings-group"><h3>Sincronización</h3><label class="switchrow"><span>Actualizar cada 5 minutos<small>Necesita una sesión válida de Sesame.</small></span><input id="autoPoll" type="checkbox" role="switch"></label><p class="subtle">La preferencia se guarda por cuenta. Los datos se quedan en el perfil local de Sesame correspondiente.</p></section>
       <section class="settings-group"><h3>Vista</h3><label class="switchrow"><span>Mostrar pausas e intervalos entre fichajes<small>Se estiman con las horas de los tramos de Sesame.</small></span><input id="showIntervals" type="checkbox" role="switch"></label></section>
@@ -80,6 +80,6 @@
 
   <p id="message" role="status" hidden></p><footer><span><span class="lock">◈</span> Datos locales · Solo lectura</span><span id="appVersion"></span></footer>
 </main>
-<script src="../content/parser.js"></script><script src="../shared/forecast.js"></script><script src="../shared/break-timer.js"></script><script src="../shared/planner.js"></script><script src="widget.js"></script>
+<script src="../content/parser.js"></script><script src="../shared/forecast.js"></script><script src="../shared/break-timer.js"></script><script src="../shared/planner.js"></script><script src="../shared/balance.js"></script><script src="../shared/i18n.js"></script><script src="widget.js"></script>
 </body>
 </html>

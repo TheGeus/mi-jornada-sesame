@@ -14,5 +14,11 @@
     };
   }
 
-  root.MJBreakTimer = { remaining };
+  function forDate(sessions, date) {
+    if (!sessions || typeof sessions !== 'object' || Array.isArray(sessions)) return {};
+    const session = sessions[date];
+    return remaining(session) ? { [date]: session } : {};
+  }
+
+  root.MJBreakTimer = { remaining, forDate };
 })(globalThis);

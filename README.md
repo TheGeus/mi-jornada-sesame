@@ -13,7 +13,7 @@ Extensión de Chrome y Edge para consultar fichajes de Sesame. Los datos se guar
 
 Las instalaciones de Chrome Web Store y Edge Add-ons reciben actualizaciones del navegador. La publicación en tiendas está pendiente.
 
-Mientras uses una copia local, actualiza copiando `manifest.json`, `assets/` y `src/` de la nueva versión sobre la misma carpeta que Chrome o Edge tiene cargada. Conserva las carpetas y pulsa **Recargar** en `chrome://extensions` o `edge://extensions`. La primera actualización desde v4.3.0 requiere este paso manual: el actualizador antiguo solo entiende archivos en la raíz y no puede migrar a esta estructura. Después, elimina `Actualizar-desde-Git.cmd` si aún está en esa carpeta.
+Mientras uses una copia local, conserva la misma carpeta que Chrome o Edge tiene cargada. Descomprime la versión nueva en otra carpeta, copia su `manifest.json` y sustituye las carpetas `assets/` y `src/` dentro de la carpeta cargada; después pulsa **Recargar** en `chrome://extensions` o `edge://extensions`. No elimines ni vuelvas a añadir la extensión para actualizarla: así el navegador conserva los datos locales de su perfil. Al migrar desde v4.3.0, la estructura nueva también debe copiarse a esa misma carpeta.
 
 ## Historial de versiones
 

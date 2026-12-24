@@ -34,5 +34,14 @@
     return { months, limited, valid: true };
   }
 
-  root.MJHistory = { monthsBefore };
+  function eligiblePeriods(recordedPeriods, startDate, currentDate) {
+    const currentPeriod = /^\d{4}-\d{2}-\d{2}$/.test(currentDate || '') ? currentDate.slice(0, 7) : '';
+    if (!currentPeriod) return [];
+    const startPeriod = /^\d{4}-\d{2}-\d{2}$/.test(startDate || '') ? startDate.slice(0, 7) : currentPeriod;
+    return [...new Set(recordedPeriods)]
+      .filter(period => /^\d{4}-(0[1-9]|1[0-2])$/.test(period) && period >= startPeriod && period <= currentPeriod)
+      .sort().reverse();
+  }
+
+  root.MJHistory = { monthsBefore, eligiblePeriods };
 })(globalThis);

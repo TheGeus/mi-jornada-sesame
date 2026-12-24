@@ -6,6 +6,40 @@ const base = 'https://panel.sesametime.com/admin/users/checks/0';
 const origin = new URL(base).origin;
 const profilePrefix = id => `profile:${id}:`;
 const consentVersion = '1';
+const dashboardWindowKey = 'dashboardWindowId';
+let dashboardOpening = null;
+
+async function openDashboard() {
+  if (dashboardOpening) return dashboardOpening;
+  dashboardOpening = (async () => {
+  const { [dashboardWindowKey]: existingId } = await chrome.storage.session.get(dashboardWindowKey);
+  if (Number.isInteger(existingId)) {
+    try {
+      await chrome.windows.update(existingId, { focused: true });
+      return;
+    } catch {
+      await chrome.storage.session.remove(dashboardWindowKey);
+    }
+  }
+  const opened = await chrome.windows.create({
+    url: chrome.runtime.getURL('src/popup/widget.html?window=1'),
+    type: 'popup',
+    width: 620,
+    height: 840,
+    focused: true
+  });
+  if (Number.isInteger(opened.id)) await chrome.storage.session.set({ [dashboardWindowKey]: opened.id });
+  })().finally(() => {
+    dashboardOpening = null;
+  });
+  return dashboardOpening;
+}
+
+chrome.action.onClicked.addListener(() => openDashboard().catch(() => {}));
+chrome.windows.onRemoved.addListener(async id => {
+  const { [dashboardWindowKey]: currentId } = await chrome.storage.session.get(dashboardWindowKey);
+  if (id === currentId) await chrome.storage.session.remove(dashboardWindowKey);
+});
 
 async function consented() {
   const { privacyConsentVersion } = await chrome.storage.local.get('privacyConsentVersion');
