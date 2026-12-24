@@ -5,6 +5,12 @@ importScripts('../content/history.js');
 const base = 'https://panel.sesametime.com/admin/users/checks/0';
 const origin = new URL(base).origin;
 const profilePrefix = id => `profile:${id}:`;
+const consentVersion = '1';
+
+async function consented() {
+  const { privacyConsentVersion } = await chrome.storage.local.get('privacyConsentVersion');
+  return privacyConsentVersion === consentVersion;
+}
 
 let activeSync = null;
 let offscreenCreation = null;
@@ -62,6 +68,7 @@ function save(data, isCurrent) {
 }
 
 async function saveRecord(data, isCurrent) {
+  if (!await consented()) throw new Error('Falta el consentimiento local');
   const id = data?.identity?.id;
   if (typeof id !== 'string' || !/^[a-zA-Z0-9-]{8,80}$/.test(id)) {
     throw new Error('No se pudo confirmar la cuenta Sesame');
@@ -161,6 +168,7 @@ async function sync(history = false) {
   if (activeSync) return activeSync;
   activeSync = (async () => {
     try {
+      if (!await consented()) return { ok: false, requiresConsent: true };
       const current = await parsePage(base);
       if (!current.identity?.id) throw new Error('No se pudo identificar la cuenta Sesame');
       await save(current, true);
@@ -231,6 +239,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 });
 
 async function configureRefreshAlarm() {
+  if (!await consented()) { await chrome.alarms.clear('sesame-refresh'); return; }
   const { activeProfileId } = await chrome.storage.local.get('activeProfileId');
   const key = activeProfileId ? `${profilePrefix(activeProfileId)}settings` : null;
   const settings = key ? (await chrome.storage.local.get(key))[key] : null;

@@ -1,0 +1,16 @@
+# Cambios
+
+## 5.3.0
+
+- Añade una aceptación de privacidad antes de leer o guardar fichajes.
+- Separa el saldo anual en horas a favor, horas por recuperar y saldo neto.
+- Incorpora una simulación local de salida anticipada y reparto de recuperación.
+- Añade políticas de privacidad, licencia MIT y guías para incidencias y pull requests.
+- Prepara paquetes ZIP y sumas SHA-256 a partir de etiquetas `vX.Y.Z`.
+- Quita el actualizador `.cmd`; las copias locales se recargan desde Chrome o Edge y la publicación en tienda queda pendiente.
+
+## 5.2.0
+
+- Ordena los recursos por carpetas.
+- Corrige el tratamiento de festivos sin horas registradas.
+- Añade el desglose opcional de tramos e intervalos estimados.

@@ -21,6 +21,8 @@ async function sourceFiles(directory = '.') {
 
 assert.equal(manifest.manifest_version, 3, 'La extensión debe usar Manifest V3');
 assert.ok(!existsSync('Actualizar-desde-Git.cmd'), 'No se distribuyen scripts de instalación que ejecuten cambios locales');
+assert.ok(existsSync('LICENSE') && existsSync('PRIVACY.md') && existsSync('CONTRIBUTING.md'), 'Faltan licencia o guías públicas');
+assert.ok(existsSync('.github/workflows/release.yml'), 'Falta el flujo de paquetes por versión');
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/, 'La versión debe seguir SemVer');
 
 const declaredFiles = [
@@ -43,6 +45,8 @@ for (const [, id] of widget.matchAll(/\$\('([^']+)'\)/g)) {
   assert.ok(ids.has(id), `widget.js referencia un control que no existe: ${id}`);
 }
 assert.ok(ids.has('timelineCard') && ids.has('showIntervals'), 'La vista de intervalos debe poder ocultarse desde Ajustes');
+assert.ok(ids.has('privacyConsent') && ids.has('acceptPrivacy'), 'Se necesita consentimiento antes de leer Sesame');
+assert.ok(['earlyStart','earlyEnd','earlyMinutes','recoverBy','simulatePlan','planResult','yearPositive','yearNegative'].every(id=>ids.has(id)), 'Faltan controles del planificador o del saldo anual');
 for (const day of ['1', '2', '3', '4', '5', '6', '7']) {
   assert.ok(ids.has(`schedule-${day}`), `Falta el horario del día ${day}`);
 }
@@ -101,4 +105,13 @@ assert.equal(timeline.items[1].type,'interval');
 assert.equal(parserContext.SesameParser.timeline([{start:'09:00',end:null,minutes:null}]).pauseMinutes,0,'Un fichaje abierto no debe inventar una pausa');
 
 assert.doesNotMatch(widget,/requestUpdateCheck|checkUpdate/, 'No se debe ofrecer un botón de actualización que no funciona en instalaciones locales');
-console.log(`Validación correcta: ${manifest.version}, carpetas, recursos, permisos, historial, previsión, pausas, festivos y flujo de actualización.`);
+assert.match(widget,/privacyConsentVersion/,'La interfaz debe conservar la aceptación local');
+const worker=await readFile('src/background/worker.js','utf8');
+const capture=await readFile('src/content/capture.js','utf8');
+assert.match(worker,/async function consented/);assert.match(capture,/async function consented/);
+const plannerContext={};
+vm.runInNewContext(await readFile('src/shared/planner.js','utf8'),plannerContext);
+const plan=plannerContext.MJPlanner.simulate({earlyStart:'2026-08-03',earlyEnd:'2026-08-07',minutesEarly:30,recoverBy:'2026-08-14',startDate:'2026-01-01',schedule:{'1':'08:00','2':'08:00','3':'08:00','4':'08:00','5':'08:00','6':'','7':''},holidayDates:['2026-08-05']});
+assert.equal(plan.earlyDays,4);assert.equal(plan.minutesToRecover,120);assert.equal(plan.recoveryDays,5);assert.equal(plan.minutesExtraPerDay,24);
+assert.equal(plannerContext.MJPlanner.simulate({earlyStart:'2026-08-03',earlyEnd:'2026-08-07',minutesEarly:30,recoverBy:'2026-08-14',startDate:'2026-01-01',schedule:{},holidayDates:[]}).earlyDays,0);
+console.log(`Validación correcta: ${manifest.version}, carpetas, permisos, pausas, saldos anuales, simulación y actualizaciones.`);

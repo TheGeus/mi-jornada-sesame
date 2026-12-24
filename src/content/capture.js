@@ -4,6 +4,12 @@
   const base = SesameParser.base;
   const isCurrent = /^\/admin\/users\/checks(?:\/0)?\/?$/.test(location.pathname);
   let lastSignature = '';
+  const consentVersion = '1';
+
+  async function consented() {
+    const { privacyConsentVersion } = await chrome.storage.local.get('privacyConsentVersion');
+    return privacyConsentVersion === consentVersion;
+  }
 
   if (!isCurrent && !/^\/admin\/users\/checks\/[^/]+\/\d{4}-\d{2}\/?$/.test(location.pathname)) return;
 
@@ -13,6 +19,7 @@
   }
 
   async function captureVisiblePage() {
+    if (!await consented()) return false;
     const data = SesameParser.read(document, location.href);
     if (!data) return false;
     const signature = JSON.stringify([data.period, data.identity?.id, data.days, data.official, data.todayRegisteredMinutes]);
@@ -42,6 +49,7 @@
   }
 
   async function poll(history) {
+    if (!await consented()) return { ok: false, requiresConsent: true };
     try {
       const response = await fetch(base, {
         credentials: 'same-origin',

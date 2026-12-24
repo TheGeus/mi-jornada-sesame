@@ -1,0 +1,20 @@
+name: Proponer una mejora
+description: Describe una necesidad y cómo debería resolverse.
+title: "Mejora: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Comportamiento propuesto
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas

@@ -1,0 +1,38 @@
+name: Informar de un fallo
+description: Reporta un problema reproducible sin incluir datos reales de Sesame.
+title: "Fallo: "
+body:
+  - type: markdown
+    attributes:
+      value: "No incluyas nombres, identificadores, horarios reales, capturas de fichajes ni exportaciones."
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      placeholder: 5.3.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y versión
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado observado con datos inventados
+    validations:
+      required: true
