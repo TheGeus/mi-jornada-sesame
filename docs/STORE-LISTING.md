@@ -20,6 +20,3 @@ La extensión lee las páginas personales de fichajes con tu sesión habitual. G
 
 Jornada · Sesame es un proyecto independiente y no está afiliado, patrocinado ni avalado por Sesame. Comprueba en Sesame los datos oficiales y consulta a tu empresa antes de cambiar horarios o solicitar permisos.
 
-## Capturas
-
-La tienda pide capturas del uso real. Añade entre una y cinco imágenes PNG/JPEG de 1280×800 o 640×400. Deben mostrar la versión publicada y datos sintéticos; no recortes ni uses fichajes reales. La captura final de **Hoy**, **Ajustes** e **Historial/Simulación** se añadirá después de cargar 5.3.0 en el navegador de prueba.
