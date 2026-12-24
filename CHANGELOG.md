@@ -1,5 +1,9 @@
 # Cambios
 
+## 5.3.2
+
+- Si no se ha configurado la incorporación, el historial empieza en el mes actual. También se ocultan periodos futuros hasta que correspondan.
+
 ## 5.3.1
 
 - El historial ya no selecciona meses anteriores a la fecha de incorporación configurada y abre por defecto el mes actual cuando está disponible.
