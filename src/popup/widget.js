@@ -73,12 +73,16 @@ async function load(){
  $('accountName').value=meta?.name||'Conecta Sesame para identificar el perfil';
  $('migrateLegacy').hidden=!profileId||legacy.length===0||Object.keys(records).length>0;
  $('period').replaceChildren();
- for(const key of Object.keys(records).sort().reverse()){
+ const firstEligiblePeriod=settingsValue.start?settingsValue.start.slice(0,7):'';
+ const eligiblePeriods=Object.keys(records).filter(key=>!firstEligiblePeriod||key>=firstEligiblePeriod).sort().reverse();
+ for(const key of eligiblePeriods){
   const option=element('option','',new Intl.DateTimeFormat('es-ES',{month:'short',year:'numeric',timeZone:'UTC'}).format(dateObj(key+'-01')));
   option.value=key;
   $('period').append(option);
  }
- if(records[data[`${profilePrefix}latestPeriod`]])$('period').value=data[`${profilePrefix}latestPeriod`];
+ const latest=data[`${profilePrefix}latestPeriod`];
+ const preferred=eligiblePeriods.includes(dateNow().slice(0,7))?dateNow().slice(0,7):eligiblePeriods.includes(latest)?latest:eligiblePeriods[0];
+ if(preferred)$('period').value=preferred;
  setTheme(settingsValue.theme);
  render();
 }
