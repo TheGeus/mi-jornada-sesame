@@ -48,7 +48,7 @@ En **Historial**, **Completar historial desde incorporación** consulta los mese
 
 ## Material para la tienda
 
-La ficha y las capturas requeridas se preparan en [docs/STORE-LISTING.md](docs/STORE-LISTING.md). Las imágenes finales deben capturarse desde la interfaz real con datos sintéticos.
+La descripción de la extensión y su política de privacidad están en [docs/STORE-LISTING.md](docs/STORE-LISTING.md) y [PRIVACY.md](PRIVACY.md).
 
 ## Datos y límites
 
@@ -63,10 +63,10 @@ Consulta [PRIVACY.md](PRIVACY.md) para el detalle de datos y conservación. El c
 
 ## Informes y contribuciones
 
-Usa las plantillas de GitHub para fallos y mejoras. Comparte pasos reproducibles con datos inventados; no publiques horarios, IDs, nombres ni capturas reales de Sesame. Las pull requests deben incluir validaciones y, si cambian la interfaz, una captura con datos sintéticos. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [SECURITY.md](SECURITY.md).
+Usa las plantillas de GitHub para fallos y mejoras. Comparte pasos reproducibles con datos inventados; no publiques horarios, IDs, nombres ni datos reales de Sesame. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [SECURITY.md](SECURITY.md).
 
 El proyecto usa la licencia MIT. Conserva el aviso de copyright `TheGeus` y la licencia en forks y redistribuciones sustanciales.
 
 ## Desarrollo
 
-La extensión usa Manifest V3 y JavaScript sin dependencias externas. Antes de publicar cambios, ejecuta `node --check` sobre los scripts de `src/` y `node scripts/check.mjs`. GitHub Actions ejecuta estas comprobaciones en cada push y pull request. No incluyas datos exportados de Sesame, capturas de fichajes, credenciales ni archivos del perfil local en commits o incidencias.
+La extensión usa Manifest V3 y JavaScript sin dependencias externas. Antes de publicar cambios, ejecuta `node --check` sobre los scripts de `src/` y `node scripts/check.mjs`. GitHub Actions ejecuta estas comprobaciones en cada push y pull request. No incluyas datos exportados de Sesame, credenciales ni archivos del perfil local en commits o incidencias.
