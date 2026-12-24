@@ -1,0 +1,35 @@
+# Jornada · Sesame
+
+Extensión de Chrome y Edge para consultar fichajes de Sesame. Los datos se guardan en el navegador de cada persona.
+
+## Instalar
+
+1. Descarga y descomprime el ZIP en una carpeta permanente.
+2. Abre `chrome://extensions/` o `edge://extensions/` y activa el modo de desarrollador.
+3. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida.
+4. Abre Sesame, entra en **Mis fichajes** y pulsa **Actualizar** en el panel.
+
+Para actualizar una instalación manual, reemplaza los archivos en su carpeta actual y pulsa **Recargar** en la ficha de la extensión. La comprobación de tienda solo funciona si se publica en Chrome Web Store o Edge Add-ons. `Actualizar-desde-Git.cmd` descarga `main` y copia el código a la carpeta instalada; necesita Git y acceso al repositorio.
+
+## Ajustes
+
+Cada persona configura su fecha de incorporación, las horas de cada día y el descanso previsto. No se asignan fechas ni horarios personales por defecto. La fecha de incorporación se introduce manualmente: no aparece en la vista de perfil de Sesame que usa la extensión.
+
+El descanso previsto se guarda por cuenta. Para hoy puede cambiarse el tiempo pendiente e iniciarse un contador local. El contador sigue al cerrar y volver a abrir el panel. Al finalizar, guarda el tiempo que quede. No pausa el fichaje de Sesame.
+
+En **Historial**, **Completar historial desde incorporación** consulta los meses anteriores de Sesame hasta el mes actual. Cada consulta está limitada a 120 meses. Los errores parciales se muestran para que la persona pueda volver a intentarlo.
+
+## Datos y límites
+
+- La extensión consulta el dominio de Sesame y guarda los resultados en `chrome.storage.local`.
+- No guarda contraseñas ni tokens y no envía fichajes a un servidor de esta extensión.
+- Los datos se separan por el identificador de cuenta de Sesame en el navegador.
+- El saldo local solo cuenta meses guardados, días cerrados y el horario configurado. No incluye meses ni cambios que no se hayan capturado o configurado.
+- La lectura mensual oficial se muestra por separado. El saldo local y la previsión de salida son estimaciones.
+- Vacaciones abre el calendario y el formulario oficial de Sesame. La extensión no envía solicitudes por su cuenta.
+
+El código no contiene datos de fichajes. La importación v4.3 mueve el historial antiguo al perfil que la persona confirme y elimina la copia anterior sin perfil. **Borrar datos locales** elimina la información del perfil seleccionado.
+
+## Desarrollo
+
+La extensión usa Manifest V3 y JavaScript sin dependencias externas. Antes de publicar cambios, ejecuta `node --check` sobre los scripts y `node scripts/check.mjs`. GitHub Actions ejecuta estas comprobaciones en cada push y pull request. No incluyas datos exportados de Sesame, capturas de fichajes, credenciales ni archivos del perfil local en commits o incidencias.
