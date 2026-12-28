@@ -209,6 +209,34 @@ const balance=balanceContext.MJBalance.summarize([
 ],{start:'2026-12-09',schedule},'2026-12-16');
 assert.deepEqual(JSON.parse(JSON.stringify(balance)),{done:960,expected:960,count:2,unresolved:2,favourable:30,deficit:30,delta:0},'El saldo debe excluir festivos, incorporación anterior y días desde hoy, y dejar incidencias/jornadas abiertas sin cerrar');
 assert.equal(balanceContext.MJBalance.target('2026-02-31',schedule),0,'Una fecha de calendario inválida no puede tener objetivo');
+const irregularSettings={start:'2026-11-01',schedule:{'1':'08:00','2':'07:30','3':'08:00','4':'06:00','5':'04:00','6':'02:00','7':''}};
+const irregularDays=[
+  {date:'2026-11-02',status:'closed',registeredMinutes:500},
+  {date:'2026-11-03',status:'closed',registeredMinutes:420},
+  {date:'2026-11-04',status:'closed',registeredMinutes:480},
+  {date:'2026-11-05',status:'closed',registeredMinutes:300},
+  {date:'2026-11-06',status:'closed',registeredMinutes:260},
+  {date:'2026-11-07',status:'closed',registeredMinutes:90},
+  {date:'2026-12-01',status:'closed',registeredMinutes:460},
+  {date:'2026-12-02',status:'closed',registeredMinutes:500},
+  {date:'2026-12-03',status:'closed',registeredMinutes:300},
+  {date:'2026-12-04',status:'closed',registeredMinutes:240},
+  {date:'2026-12-05',status:'closed',registeredMinutes:120},
+  {date:'2026-12-06',status:'holiday',registeredMinutes:0},
+  {date:'2026-12-07',status:'closed',registeredMinutes:390},
+  {date:'2026-12-08',status:'holiday',registeredMinutes:0},
+  {date:'2026-12-09',status:'pending',registeredMinutes:null},
+  {date:'2026-12-10',status:'open',registeredMinutes:240},
+  {date:'2026-12-11',status:'empty',registeredMinutes:null},
+  {date:'2026-12-15',status:'closed',registeredMinutes:480},
+  {date:'2026-10-30',status:'closed',registeredMinutes:600}
+];
+const novemberBalance=balanceContext.MJBalance.summarize(irregularDays.filter(day=>day.date.startsWith('2026-11')),irregularSettings,'2026-12-15');
+assert.deepEqual(JSON.parse(JSON.stringify(novemberBalance)),{done:2050,expected:2130,count:6,unresolved:0,favourable:40,deficit:120,delta:-80},'El saldo mensual debe respetar objetivos distintos por dÃ­a de la semana');
+const decemberBalance=balanceContext.MJBalance.summarize(irregularDays.filter(day=>day.date.startsWith('2026-12')),irregularSettings,'2026-12-15');
+assert.deepEqual(JSON.parse(JSON.stringify(decemberBalance)),{done:2010,expected:2130,count:6,unresolved:3,favourable:30,deficit:150,delta:-120},'El saldo mensual debe excluir festivos e incluir jornadas pendientes y dÃ­as incompletos');
+const annualBalance=balanceContext.MJBalance.summarize(irregularDays,irregularSettings,'2026-12-15');
+assert.deepEqual(JSON.parse(JSON.stringify(annualBalance)),{done:4060,expected:4260,count:12,unresolved:3,favourable:70,deficit:270,delta:-200},'El saldo anual debe acumular meses y excluir el dÃ­a actual y fechas anteriores a la incorporaciÃ³n');
 const localeContext={window:{},navigator:{language:'es-ES'},document:{documentElement:{}},NodeFilter:{SHOW_TEXT:4}};
 vm.runInNewContext(await readFile('src/shared/i18n.js','utf8'),localeContext);
 localeContext.window.MJI18n.setLanguage('en');
