@@ -125,6 +125,8 @@ assert.deepEqual(
   'Sin fecha de incorporación, el historial no debe empezar por meses anteriores'
 );
 
+assert.deepEqual(JSON.parse(JSON.stringify(historyContext.MJHistory.monthsBefore('2026-12-01', '2026-12'))),{months:[],limited:false,valid:true},'La fecha de incorporaciÃ³n dentro del mes actual no debe inventar meses anteriores');
+assert.deepEqual(JSON.parse(JSON.stringify(historyContext.MJHistory.eligiblePeriods([], '2025-01-15', '2026-12-24'))),[],'El selector debe permanecer vacío si no hay meses guardados ni consultados');
 const breakContext = {};
 vm.runInNewContext(await readFile('src/shared/break-timer.js', 'utf8'), breakContext);
 const session = { startedAt: 1000, durationSeconds: 75 };
