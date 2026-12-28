@@ -190,6 +190,12 @@ assert.match(worker,/async function consented/);assert.match(capture,/async func
 assert.match(worker,/function isChecksUrl\(url\)[\s\S]*url\.origin === origin/, 'El worker debe limitar cada lectura al origen de Sesame');
 assert.match(capture,/target\.origin !== location\.origin/, 'La captura de historial debe rechazar destinos de otro origen');
 assert.doesNotMatch(`${worker}\n${capture}`,/chrome\.cookies|XMLHttpRequest|sendBeacon|new WebSocket/, 'No se deben leer cookies ni habilitar canales de envío alternativos');
+assert.match(widget,/records=profileId\?Object\.fromEntries\(Object\.entries\(data\)\.filter\(\(\[key,value\]\)=>key\.startsWith\(`\$\{profilePrefix\}period:`\)/, 'El historial visible debe pertenecer al perfil activo');
+assert.match(widget,/\[\`\$\{profilePrefix\}settings\`\]:settingsValue/, 'Los ajustes deben guardarse bajo la clave del perfil activo');
+assert.match(widget,/Object\.keys\(data\)\.filter\(key=>key\.startsWith\(profilePrefix\)\)/, 'El borrado debe limitarse a las claves del perfil activo');
+assert.match(widget,/key\.startsWith\('period:'\)&&Array\.isArray\(value\?\.days\)/, 'La migraciÃ³n solo debe seleccionar historiales heredados sin perfil');
+assert.match(widget,/patch\[\`\$\{profilePrefix\}\$\{key\}\`\]=value;remove\.push\(key\)/, 'La migraciÃ³n debe mover el historial a la cuenta actual y retirar la clave heredada');
+assert.match(widget,/JSON\.stringify\(\{\.\.\.selected,settings:settingsValue\}/, 'La exportaciÃ³n debe incluir solo el periodo seleccionado y los ajustes del perfil actual');
 const plannerContext={};
 vm.runInNewContext(await readFile('src/shared/planner.js','utf8'),plannerContext);
 const plan=plannerContext.MJPlanner.simulate({earlyStart:'2026-08-03',earlyEnd:'2026-08-07',minutesEarly:30,recoverBy:'2026-08-14',startDate:'2026-01-01',schedule:{'1':'08:00','2':'08:00','3':'08:00','4':'08:00','5':'08:00','6':'','7':''},holidayDates:['2026-08-05']});
