@@ -13,6 +13,7 @@ nav{margin-bottom:10px}nav button{padding:6px}
 .summary-grid article{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
 .summary-grid .exit-card{border-color:#a6cfc0}.metric-label{color:var(--muted);font-size:11px;font-weight:650}
 .summary-grid strong{font-size:29px;letter-spacing:-.8px;line-height:1.12;font-weight:720}.summary-grid small{font-size:10px;color:var(--muted);line-height:1.35}
+.balance-action{margin-top:4px;padding:3px 0;border:0;background:transparent;color:var(--green);font-size:10px;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:2px}
 .compensation{border-top:1px solid var(--border);margin-top:5px;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;color:var(--muted)}.compensation b{font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap}
 .pause-plan{margin:0 0 8px;padding:7px 10px;gap:6px}.pause-plan label{font-size:11px}.pause-plan small{font-size:10px}.pause-plan input{width:87px}.pause-plan button{padding:5px 7px}
 .section-title{margin:9px 0 6px}.week{gap:4px}.day{padding:5px 1px;border-radius:8px}.day b{margin:1px 0}.day i{height:auto;min-height:13px;font-size:10px}

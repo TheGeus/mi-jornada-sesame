@@ -48,6 +48,7 @@
     ['Marcar que hoy no harás más descanso', 'Mark that you will not take another break today', 'Indicar que não fará mais pausas hoje'],
     ['Esta semana', 'This week', 'Esta semana'],
     ['Sin cierres', 'No closed days', 'Sem dias fechados'],
+    ['Completar historial', 'Load history', 'Carregar histórico'],
     ['Detalle del saldo', 'Balance details', 'Detalhes do saldo'],
     ['La compensación es una simulación independiente, sujeta a las normas de la empresa.', 'Time make-up is a separate estimate and depends on your company policy.', 'A compensação é uma simulação independente e depende das regras da empresa.'],
     ['Saldo del mes', 'Monthly balance', 'Saldo do mês'],

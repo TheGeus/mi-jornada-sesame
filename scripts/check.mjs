@@ -89,6 +89,17 @@ assert.deepEqual(
   'La previsión debe sumar el descanso restante y mostrar la salida sin descanso por separado'
 );
 
+const dailyWorkedSource = widget.match(/function dailyWorked\([^]*?\}\r?\n/);
+assert.ok(dailyWorkedSource, 'La interfaz debe reutilizar las horas registradas de la jornada abierta');
+const dailyWorkedContext = {};
+vm.runInNewContext(`${dailyWorkedSource[0]}\nthis.dailyWorked = dailyWorked;`, dailyWorkedContext);
+assert.equal(dailyWorkedContext.dailyWorked({ status: 'open', registeredMinutes: 312 }, null, false), 312, 'Una jornada abierta debe mostrar el total diario aunque falte el contador oficial');
+assert.equal(dailyWorkedContext.dailyWorked({ status: 'open', registeredMinutes: 312 }, { minutes: 318 }, true), 318, 'El contador actual de Sesame debe tener prioridad sobre el total del mes');
+assert.equal(dailyWorkedContext.dailyWorked({ status: 'closed', registeredMinutes: 480 }, { minutes: 470 }, true), 480, 'Una jornada cerrada debe conservar el total del día');
+assert.equal(dailyWorkedContext.dailyWorked({ status: 'open', registeredMinutes: null }, null, false), null, 'No se deben inventar minutos si Sesame no los ha registrado');
+assert.ok(html.includes('id="completeBalanceHistory"'), 'El saldo sin jornadas cerradas debe ofrecer cargar el historial desde el panel');
+assert.ok(html.includes('id="refreshProgress"'), 'La jornada sin lectura debe ofrecer actualizar los fichajes desde el indicador diario');
+
 const historyContext = {};
 vm.runInNewContext(await readFile('src/content/history.js', 'utf8'), historyContext);
 const recentHistory = historyContext.MJHistory.monthsBefore('2025-01-15', '2026-03');
