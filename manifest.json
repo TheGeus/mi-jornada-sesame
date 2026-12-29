@@ -9,7 +9,6 @@
     "offscreen"
   ],
   "action": {
-    "default_popup": "src/popup/widget.html",
     "default_title": "Jornada · Sesame",
     "default_icon": {
       "16": "assets/icons/icon16.png",

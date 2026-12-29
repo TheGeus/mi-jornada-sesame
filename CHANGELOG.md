@@ -1,5 +1,12 @@
 # Cambios
 
+## En desarrollo
+
+- Corrige el selector del historial al cambiar la fecha de incorporación y añade cobertura de días sin cerrar, incidencias y festivos.
+- Añade navegación accesible por teclado, estados de progreso para lectores de pantalla y traducción revisada de textos fijos en español, inglés y portugués.
+- Evita ventanas duplicadas al abrir el panel y limpia los contadores de descanso de días anteriores.
+- Reemplaza la guía obsoleta de actualización local por pasos para conservar la carpeta de instalación.
+
 ## 5.3.2
 
 - Si no se ha configurado la incorporación, el historial empieza en el mes actual. También se ocultan periodos futuros hasta que correspondan.
