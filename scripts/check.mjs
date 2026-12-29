@@ -72,6 +72,8 @@ for (const day of ['1', '2', '3', '4', '5', '6', '7']) {
   assert.ok(ids.has(`schedule-${day}`), `Falta el horario del día ${day}`);
 }
 
+assert.match(html, /Horas de trabajo por d[íi]a[\s\S]*El viernes puede tener un horario distinto[\s\S]*Pausa prevista/, 'El horario diario debe quedar separado y explicado frente a la pausa');
+
 const permissions = manifest.host_permissions || [];
 assert.deepEqual(permissions, ['https://panel.sesametime.com/*'], 'Limita el acceso de red al dominio de Sesame');
 assert.doesNotMatch(html, /id="start"[^>]*\bvalue=/i, 'La fecha de incorporación no debe venir preconfigurada');
