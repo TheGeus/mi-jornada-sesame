@@ -251,6 +251,7 @@ const localeContext={window:{},navigator:{language:'es-ES'},document:{documentEl
 vm.runInNewContext(await readFile('src/shared/i18n.js','utf8'),localeContext);
 localeContext.window.MJI18n.setLanguage('en');
 assert.equal(localeContext.window.MJI18n.t('Configurar jornada'),'Set up work schedule');
+assert.equal(localeContext.window.MJI18n.format('{count} días cerrados · saldo estimado local (no oficial)',{count:14}),'14 closed days · local estimated balance (unofficial)');
 assert.equal(localeContext.window.MJI18n.t('esta cuenta'),'this account');
 assert.equal(localeContext.window.MJI18n.resolveDefaultValue('Workday','Jornada'),'Jornada');
 assert.equal(localeContext.window.MJI18n.displayDefaultValue('Jornada','Jornada'),'Workday');
@@ -260,6 +261,7 @@ assert.equal(localeContext.window.MJI18n.t('No se pudieron leer los datos locale
 assert.equal(localeContext.window.MJI18n.t('Añade la incorporación y el horario en Ajustes'),'Add your start date and schedule in Settings');
 localeContext.window.MJI18n.setLanguage('pt');
 assert.equal(localeContext.window.MJI18n.t('Saldo acumulado'),'Saldo acumulado');
+assert.equal(localeContext.window.MJI18n.format('{count} días cerrados · saldo estimado local (no oficial)',{count:14}),'14 dias fechados · saldo estimado local (não oficial)');
 assert.equal(localeContext.window.MJI18n.t('esta cuenta'),'esta conta');
 assert.equal(localeContext.window.MJI18n.t('Terminar contador'),'Terminar contador');
 assert.equal(localeContext.window.MJI18n.t('Conecta una cuenta Sesame para guardar esta preferencia.'),'Ligue uma conta Sesame para guardar esta preferência.');

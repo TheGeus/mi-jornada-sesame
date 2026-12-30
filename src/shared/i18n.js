@@ -191,7 +191,7 @@
     ['Trabajo', 'Work', 'Trabalho'],
     ['{label} · {range}', '{label} · {range}', '{label} · {range}'],
     ['{label}: {range} · {amount}', '{label}: {range} · {amount}', '{label}: {range} · {amount}'],
-    ['{count} días cerrados · provisional', '{count} closed days · provisional', '{count} dias fechados · provisório'],
+    ['{count} días cerrados · saldo estimado local (no oficial)', '{count} closed days · local estimated balance (unofficial)', '{count} dias fechados · saldo estimado local (não oficial)'],
     ['{count} días laborables previos sin cerrar · objetivo oficial ≠ saldo vencido.', '{count} earlier workdays still open · official target is not the final balance.', '{count} dias de trabalho anteriores por fechar · objetivo oficial não é o saldo final.'],
     ['{count} cierres · {time} trabajadas · {months} meses guardados', '{count} closed days · {time} worked · {months} months saved', '{count} dias fechados · {time} trabalhadas · {months} meses guardados'],
     ['Actualizado · {date}', 'Updated · {date}', 'Atualizado · {date}'],
